@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #16a34a;
+  --brand-secondary: #15803d;
+  --brand-gradient: linear-gradient(135deg, #16a34a, #0d9488);
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --orange-accent: #f97316;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Global scrollbar (page-level) */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Fully hide scrollbar but keep scrollability */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* Minimal scrollbar — 3px, no arrows, transparent track. Used inside floating
+   popovers so it doesn't disrupt the design but still works.
+   The `!important` and explicit button rules force the browser to drop its
+   native up/down arrow buttons even on platforms (some Windows builds) where
+   they appear by default. */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 3px !important;
+  height: 3px !important;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #d1d5db !important;
+  border-radius: 999px !important;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af !important;
+}
+.scrollbar-thin::-webkit-scrollbar-button,
+.scrollbar-thin::-webkit-scrollbar-button:start,
+.scrollbar-thin::-webkit-scrollbar-button:end,
+.scrollbar-thin::-webkit-scrollbar-button:vertical:start:decrement,
+.scrollbar-thin::-webkit-scrollbar-button:vertical:end:increment,
+.scrollbar-thin::-webkit-scrollbar-button:horizontal:start:decrement,
+.scrollbar-thin::-webkit-scrollbar-button:horizontal:end:increment {
+  display: none !important;
+  height: 0 !important;
+  width: 0 !important;
+}
+.scrollbar-thin::-webkit-scrollbar-corner { background: transparent !important; }
+
+/* ─── Editor toolbar popups on mobile only ───
+   On phones, the toolbar uses overflow-x-auto for horizontal scrolling, which
+   creates a CSS clipping context that hides any absolutely-positioned children.
+   To work around this, on mobile we switch popups to `position: fixed` which
+   escapes ALL ancestor clip contexts. The popup is pinned 8px from left/right
+   edges of the viewport and positioned below the navbar+toolbar (~110px from top).
+   On desktop (>= 640px) the class is a no-op — popups behave exactly as before. */
+@media (max-width: 640px) {
+  .editor-popup {
+    position: fixed !important;
+    top: 110px !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    transform: none !important;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    z-index: 100 !important;
+  }
+}
+
+::selection { background: rgba(22, 163, 74, 0.2); color: #0f172a; }
+
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+select {
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 14px;
+  padding-right: 28px !important;
+}
